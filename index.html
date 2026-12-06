@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reliable Fire Services page index</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.55 system-ui,sans-serif; color:#232e30; background:#f7f5ef; }
+    * { box-sizing:border-box; }
+    body { margin:0; }
+    a { color:#0b5b51; text-underline-offset:3px; }
+    a:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid #b5562e; outline-offset:4px; }
+    .shell { width:min(1040px, calc(100% - 40px)); margin-inline:auto; }
+    header { background:#163c37; color:#fff7e7; padding:30px 0 38px; border-bottom:5px solid #e8ad76; }
+    header a { color:#fff7e7; }
+    .top { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    .source { font-size:.9rem; }
+    h1 { font-family:Georgia,serif; font-size:clamp(2.25rem, 7vw, 4.5rem); letter-spacing:-.045em; font-weight:normal; line-height:1.05; margin:30px 0 12px; }
+    header p { margin:0; color:#d8e7df; }
+    main { padding-block:26px 45px; }
+    .controls { display:flex; align-items:end; gap:14px; flex-wrap:wrap; }
+    .search { flex: 1 1 250px; }
+    label { display:block; font-size:.9rem; font-weight:650; }
+    input, select { display:block; margin-top:4px; padding:10px 12px; min-height:45px; border:1px solid #9fab9f; border-radius:5px; color:inherit; background:#fffdfa; font:inherit; }
+    input { width:100%; }
+    .downloads { display:flex; flex-wrap:wrap; gap:16px; padding:12px 0; font-size:.9rem; }
+    .status { color:#465852; margin:18px 0 12px; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 300px),1fr)); gap:12px; }
+    article, .detail { background:#fffdfa; border:1px solid #dedfd6; border-radius:8px; padding:20px; }
+    article h2, .detail h2 { margin:4px 0; line-height:1.2; overflow-wrap:anywhere; }
+    article p { margin:9px 0 0; color:#465852; overflow-wrap:anywhere; }
+    .kind { color:#77513b; font-size:.83rem; font-weight:700; }
+    .detail { margin:16px 0 0; overflow-wrap:anywhere; }
+    .detail p { white-space:pre-wrap; }
+    ul { padding-left:22px; }
+    code { font-size:.85rem; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="shell">
+    <div class="top">
+      <strong>Public page index</strong>
+      <a class="source" href="https://thereliablefireservices.com/">Visit original website ↗</a>
+    </div>
+    <h1>Reliable Fire Services</h1>
+    <p>Browse the pages found by the scraper and inspect the data it collected.</p>
+  </div>
+</header>
+<main class="shell">
+  <div id="browse">
+    <div class="controls">
+      <label class="search">Search pages
+        <input id="search" type="search" placeholder="Search titles, headings, and URLs">
+      </label>
+      <label>Page type
+        <select id="kind">
+          <option value="">All pages</option>
+          <option>Overview</option><option>Service</option><option>Projects</option><option>WordPress</option>
+        </select>
+      </label>
+    </div>
+    <nav class="downloads" aria-label="Data exports">
+      <a href="output/pages.csv" download>Download CSV</a>
+      <a href="output/pages.json" download>Download JSON</a>
+      <a href="output/crawl-report.json">Open crawl report</a>
+    </nav>
+  </div>
+  <p class="status" id="status" role="status">Loading pages…</p>
+  <div id="results"></div>
+</main>
+<script>
+  const search = document.getElementById('search');
+  const kindFilter = document.getElementById('kind');
+  const results = document.getElementById('results');
+  const status = document.getElementById('status');
+  const browse = document.getElementById('browse');
+  const requestedPath = new URLSearchParams(location.search).get('page');
+
+  function element(tag, text, parent, className) {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (className) node.className = className;
+    parent.append(node);
+    return node;
+  }
+
+  function externalLink(parent, label, value) {
+    try {
+      const url = new URL(value);
+      if (!['https:', 'http:'].includes(url.protocol)) return;
+      const link = element('a', label, parent);
+      link.href = url.href;
+    } catch {
+      return;
+    }
+  }
+
+  function describe(record) {
+    const path = new URL(record.url).pathname;
+    const segment = path.split('/').filter(Boolean).at(-1);
+    const kind = path === '/' || path === '/services/' ? 'Overview'
+      : path === '/projects/' ? 'Projects'
+      : /^\/(category|author|\d{4})\/|^\/sample-page\//.test(path) ? 'WordPress'
+      : 'Service';
+    const sourceTitle = record.title.replace(/\s+[-–—|]\s*$/, '').split(/\s+[-–—|]\s+/)[0].trim();
+    const title = path === '/' ? 'Home' : /[\p{L}\p{N}]/u.test(sourceTitle)
+      ? sourceTitle : segment.replaceAll('-', ' ');
+    return { ...record, path, title, kind };
+  }
+
+  function detail(page, lookup) {
+    browse.hidden = true;
+    results.className = '';
+    status.textContent = '';
+    element('a', '← All pages', results).href = './';
+    const panel = element('article', '', results, 'detail');
+    element('div', page.kind, panel, 'kind');
+    element('h2', page.title, panel);
+    externalLink(panel, 'Open source page ↗', page.url);
+    if (page.headings.length) {
+      element('h3', 'Page headings', panel);
+      const list = element('ul', '', panel);
+      page.headings.forEach(heading => element('li', heading, list));
+    }
+    if (page.text) {
+      element('h3', 'Collected text', panel);
+      element('p', page.text, panel);
+    }
+    if (page.internal_links.length) {
+      element('h3', 'Internal links', panel);
+      const list = element('ul', '', panel);
+      page.internal_links.forEach(url => {
+        const row = element('li', '', list);
+        const path = new URL(url).pathname;
+        const target = lookup.get(path);
+        if (target) {
+          element('a', target.title, row).href = '?page=' + encodeURIComponent(path);
+        } else {
+          externalLink(row, path, url);
+        }
+      });
+    }
+    if (page.image_urls.length) {
+      const images = element('details', '', panel);
+      element('summary', 'Image URLs (' + page.image_urls.length + ')', images);
+      const list = element('ul', '', images);
+      page.image_urls.forEach(url => externalLink(element('li', '', list), url, url));
+    }
+  }
+
+  function registerBrowse(pages) {
+    const render = () => {
+      const query = search.value.trim().toLowerCase();
+      const matches = pages.filter(page => (!kindFilter.value || page.kind === kindFilter.value)
+        && [page.title, page.url, ...page.headings].some(text => text.toLowerCase().includes(query)));
+      results.replaceChildren();
+      results.className = 'cards';
+      status.textContent = matches.length + ' of ' + pages.length + ' pages';
+      matches.forEach(page => {
+        const card = element('article', '', results);
+        element('div', page.kind, card, 'kind');
+        const link = element('a', page.title, element('h2', '', card));
+        link.href = '?page=' + encodeURIComponent(page.path);
+        element('code', page.path, element('p', '', card));
+        element('p', page.headings.length + ' headings · ' + page.image_urls.length + ' image URLs', card);
+      });
+    };
+    search.addEventListener('input', render);
+    kindFilter.addEventListener('change', render);
+    render();
+  }
+
+  fetch('output/pages.json')
+    .then(response => {
+      if (!response.ok) throw new Error('Missing export');
+      return response.json();
+    })
+    .then(records => {
+      const pages = records.map(describe);
+      const lookup = new Map(pages.map(page => [page.path, page]));
+      if (lookup.has(requestedPath)) detail(lookup.get(requestedPath), lookup);
+      else registerBrowse(pages);
+    })
+    .catch(() => {
+      status.textContent = 'Could not load the export. Start the local server as shown in the README and check that output/pages.json exists.';
+    });
+</script>
+</body>
+</html>
