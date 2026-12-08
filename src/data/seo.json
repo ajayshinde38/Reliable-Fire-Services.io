@@ -1,0 +1,68 @@
+{
+  "siteUrl": "https://thereliablefireservices.com",
+  "defaultTitle": "Reliable Fire Services | Fire Safety Systems, AMC & Liaisoning",
+  "defaultDescription": "Industrial, commercial, and residential fire protection engineering: fire safety equipment, hydrant and sprinkler systems, extinguisher AMC, erection & commissioning, and Fire NOC liaisoning.",
+  "routes": [
+    {
+      "path": "/",
+      "title": "Reliable Fire Services | Comprehensive Fire Safety Solutions",
+      "description": "Trusted fire protection engineering for commercial complexes, residential societies, hospitals, and industrial facilities — equipment, hydrant & sprinkler systems, AMC, commissioning, and Fire NOC liaisoning."
+    },
+    {
+      "path": "/services/",
+      "title": "Fire Protection Services Overview | Reliable Fire Services",
+      "description": "Explore six specialized fire protection divisions covering equipment supply, fire fighting systems, extinguisher AMC, authority liaisoning, hydrant networks, and commissioning."
+    },
+    {
+      "path": "/fire-safety-equipment/",
+      "title": "Fire Safety Equipment Supply & Installation | Reliable Fire Services",
+      "description": "Supply and installation of fire extinguishers, smoke and heat detectors, hose reels, landing valves, and fire alarm hardware built for regulatory compliance."
+    },
+    {
+      "path": "/liasoning/",
+      "title": "Fire NOC & Authority Liaisoning Services | Reliable Fire Services",
+      "description": "End-to-end fire safety approvals, Fire NOC clearances, compliance audits, building plan clearances, documentation, and certificate renewals."
+    },
+    {
+      "path": "/fire-fighting-system/",
+      "title": "Fire Fighting System Design & Maintenance | Reliable Fire Services",
+      "description": "Complete fire fighting system engineering including sprinklers, hydrants, fire alarms, pump rooms, routine testing, and 24/7 emergency response support."
+    },
+    {
+      "path": "/amc-of-fire-extinguisher/",
+      "title": "AMC of Fire Extinguisher & Refilling | Reliable Fire Services",
+      "description": "Annual Maintenance Contracts (AMC) for fire extinguishers covering scheduled inspections, refilling, hydrostatic pressure testing, component replacement, and certification."
+    },
+    {
+      "path": "/fire-hydrant-system/",
+      "title": "Fire Hydrant System Engineering & Testing | Reliable Fire Services",
+      "description": "Design, installation, commissioning, hydrostatic pressure testing, modernization, and emergency repair of industrial and commercial fire hydrant systems."
+    },
+    {
+      "path": "/erection-commissioning-of-fire/",
+      "title": "Erection and Commissioning of Fire Systems | Reliable Fire Services",
+      "description": "Turnkey fire protection erection, pump and hydrant setup, alarm integration, calibration, statutory testing, and staff handover training."
+    },
+    {
+      "path": "/projects/",
+      "title": "Completed Fire Safety Projects | Reliable Fire Services",
+      "description": "Portfolio of 15 commercial, residential, healthcare, corporate IT, and industrial warehousing fire safety installations across Pune, PCMC, and Greater Noida."
+    },
+    {
+      "path": "/sample-page/",
+      "title": "Archived Project Index | Reliable Fire Services",
+      "description": "Legacy project directory preserved for existing inbound links, connecting directly to our full Projects gallery and Services."
+    },
+    {
+      "path": "/2024/12/04/hello-world/",
+      "title": "Site Launch Archive (Dec 2024) | Reliable Fire Services",
+      "description": "Preserved legacy update link from December 2024 with direct navigation to Reliable Fire Services capabilities and completed projects."
+    },
+    {
+      "path": "/category/uncategorized/",
+      "title": "Legacy Archive Category | Reliable Fire Services",
+      "description": "Preserved legacy archive category for existing inbound links, with direct links to current fire protection services and projects."
+    }
+  ]
+}
+
