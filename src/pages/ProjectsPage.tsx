@@ -25,7 +25,7 @@ export function ProjectsPage() {
   return (
     <>
       {/* Photo-led Gallery Header */}
-      <section className="page-intro border-b border-hairline py-12 sm:py-16">
+      <section className="page-intro border-b border-hairline py-10 sm:py-16">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
           <Breadcrumbs
             items={[
@@ -34,12 +34,12 @@ export function ProjectsPage() {
             ]}
           />
 
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="grid gap-5 sm:gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
               <span className="font-mono text-xs font-semibold tracking-wider text-accent uppercase">
                 Portfolio
               </span>
-              <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-charcoal sm:text-5xl">
+              <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-charcoal sm:text-4xl lg:text-5xl">
                 Fire protection projects
               </h1>
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-secondary sm:text-lg">
@@ -57,7 +57,7 @@ export function ProjectsPage() {
           <div
             role="group"
             aria-label="Filter projects by building sector"
-            className="mt-8 flex flex-wrap gap-2 border-t border-hairline pt-6"
+            className="mt-6 flex flex-wrap gap-2 border-t border-hairline pt-5 sm:mt-8 sm:pt-6"
           >
             {PROJECT_SECTORS.map((sector) => {
               const count =
@@ -72,7 +72,7 @@ export function ProjectsPage() {
                   type="button"
                   aria-pressed={selected}
                   onClick={() => setActiveSector(sector)}
-                  className={`inline-flex min-h-[40px] items-center gap-2 border px-3.5 py-2 font-mono text-xs font-medium cursor-pointer ${
+                  className={`inline-flex min-h-[44px] items-center gap-2 rounded-[4px] border px-3 py-2 font-mono text-xs font-medium cursor-pointer sm:px-3.5 ${
                     selected
                       ? 'border-charcoal bg-charcoal text-canvas'
                       : 'border-hairline-strong bg-surface text-charcoal hover:border-charcoal'
@@ -90,9 +90,9 @@ export function ProjectsPage() {
       </section>
 
       {/* Photo-Led Project Grid */}
-      <section aria-label="Project gallery" className="border-b border-hairline bg-surface py-14 lg:py-20">
+      <section aria-label="Project gallery" className="border-b border-hairline bg-surface py-12 sm:py-14 lg:py-20">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {filteredProjects.map((project, index) => (
               <article
                 key={project.id}
@@ -108,7 +108,7 @@ export function ProjectsPage() {
                   />
                 </div>
 
-                <div className="flex flex-1 flex-col justify-between p-5">
+                <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono text-[11px] font-medium tracking-wider text-accent uppercase">
@@ -136,9 +136,9 @@ export function ProjectsPage() {
       </section>
 
       {/* Bottom Project Enquiry Strip */}
-      <section className="bg-canvas py-14">
+      <section className="bg-canvas py-12 sm:py-14">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 border border-hairline-strong bg-surface p-7 sm:p-9 lg:flex-row lg:items-center">
+          <div className="flex flex-col justify-between gap-6 border border-hairline-strong bg-surface p-5 sm:p-9 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
               <span className="font-mono text-xs font-semibold tracking-wider text-accent uppercase">
                 New Project or Compliance Scope
@@ -151,18 +151,18 @@ export function ProjectsPage() {
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <button
                 type="button"
                 onClick={() => requestQuote('Erection and Commissioning')}
-                className="inline-flex min-h-[44px] items-center gap-2 bg-accent px-5 py-2.5 text-sm font-semibold text-canvas transition-colors hover:bg-accent-hover cursor-pointer"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[4px] bg-accent px-5 py-2.5 text-sm font-semibold text-canvas transition-colors hover:bg-accent-hover cursor-pointer sm:w-auto"
               >
                 <span>Request a Quote</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
               <a
                 href={BUSINESS.phoneHref}
-                className="inline-flex min-h-[44px] items-center gap-2 border border-hairline-strong bg-canvas px-5 py-2.5 font-mono text-sm font-medium text-charcoal hover:border-charcoal"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[4px] border border-hairline-strong bg-canvas px-5 py-2.5 font-mono text-sm font-medium text-charcoal hover:border-charcoal sm:w-auto"
               >
                 <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
                 <span>{BUSINESS.phoneDisplay}</span>

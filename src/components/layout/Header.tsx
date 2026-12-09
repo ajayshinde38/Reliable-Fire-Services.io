@@ -70,17 +70,32 @@ export function Header() {
     };
   }, [servicesOpen]);
 
-  // Close mobile menu on Escape
+  // Close mobile menu on Escape, lock background scroll, and auto-close above lg breakpoint
   useEffect(() => {
     if (!mobileOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const handleKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMobileOpen(false);
         mobileToggleRef.current?.focus();
       }
     };
+
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const handleBreakpoint = (event: MediaQueryListEvent) => {
+      if (event.matches) setMobileOpen(false);
+    };
+
     document.addEventListener('keydown', handleKey);
-    return () => document.removeEventListener('keydown', handleKey);
+    mq.addEventListener('change', handleBreakpoint);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener('keydown', handleKey);
+      mq.removeEventListener('change', handleBreakpoint);
+    };
   }, [mobileOpen]);
 
   const handleQuoteClick = () => {
@@ -117,11 +132,12 @@ export function Header() {
 
   return (
     <header className="site-header sticky top-0 z-50 border-b border-hairline bg-surface">
-      <div className="mx-auto flex h-[76px] max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[76px] max-w-[1280px] items-center justify-between gap-2.5 px-4 sm:gap-4 sm:px-6 lg:px-8">
         {/* Brand lockup */}
         <Link
           to="/"
-          className="inline-flex min-w-0 items-center gap-3 py-1 transition-opacity hover:opacity-90"
+          onClick={() => setMobileOpen(false)}
+          className="inline-flex min-w-0 items-center gap-2.5 py-1 transition-opacity hover:opacity-90 sm:gap-3"
         >
           <span className="flex h-10 w-9 shrink-0 items-center justify-center overflow-hidden border border-charcoal bg-charcoal p-0.5">
             <img
@@ -133,7 +149,7 @@ export function Header() {
             />
           </span>
           <span className="flex min-w-0 flex-col">
-            <span className="truncate font-display text-sm font-bold tracking-tight text-charcoal sm:text-lg">
+            <span className="truncate font-display text-[15px] font-bold tracking-tight text-charcoal sm:text-lg">
               Reliable Fire Services
             </span>
             <span className="hidden text-xs text-ink-muted sm:block">
@@ -281,11 +297,11 @@ export function Header() {
         </div>
 
         {/* Mobile Controls */}
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:hidden">
           <a
             href={BUSINESS.phoneHref}
             aria-label={`Call ${BUSINESS.phoneDisplay}`}
-            className="inline-flex h-11 w-11 items-center justify-center border border-hairline bg-surface text-charcoal transition-colors hover:border-charcoal"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-hairline bg-surface text-charcoal transition-colors hover:border-charcoal"
           >
             <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
           </a>
@@ -296,7 +312,7 @@ export function Header() {
             aria-controls={mobileDrawerId}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             onClick={() => setMobileOpen((open) => !open)}
-            className="inline-flex h-11 w-11 items-center justify-center border border-hairline bg-surface text-charcoal transition-colors hover:border-charcoal"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-hairline bg-surface text-charcoal transition-colors hover:border-charcoal cursor-pointer"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -311,13 +327,14 @@ export function Header() {
       {mobileOpen && (
         <div
           id={mobileDrawerId}
-          className="max-h-[calc(100vh-76px)] overflow-y-auto border-t border-hairline bg-surface lg:hidden"
+          className="mobile-drawer-panel overscroll-contain overflow-y-auto border-t border-hairline bg-surface shadow-lg lg:hidden"
         >
-          <nav aria-label="Mobile navigation" className="mx-auto max-w-[1280px] px-4 py-5 sm:px-6">
+          <nav aria-label="Mobile navigation" className="mx-auto max-w-[1280px] px-4 py-5 pb-7 sm:px-6">
             <ul className="divide-y divide-hairline border-y border-hairline">
               <li>
                 <Link
                   to="/"
+                  onClick={() => setMobileOpen(false)}
                   aria-current={currentPath === '/' ? 'page' : undefined}
                   className={`flex min-h-[44px] items-center justify-between py-3 text-base font-medium ${
                     currentPath === '/' ? 'text-accent font-semibold' : 'text-charcoal'
@@ -328,11 +345,12 @@ export function Header() {
               </li>
 
               <li>
-                <div className="flex min-h-[44px] items-center justify-between py-2">
+                <div className="flex min-h-[44px] items-center justify-between py-1.5">
                   <Link
                     to="/services/"
+                    onClick={() => setMobileOpen(false)}
                     aria-current={currentPath === '/services/' ? 'page' : undefined}
-                    className={`py-1.5 text-base font-medium ${
+                    className={`flex min-h-[44px] flex-1 items-center py-1.5 text-base font-medium ${
                       isServicesSectionActive ? 'text-accent font-semibold' : 'text-charcoal'
                     }`}
                   >
@@ -343,7 +361,7 @@ export function Header() {
                     aria-expanded={mobileServicesOpen}
                     aria-label="Toggle service divisions list"
                     onClick={() => setMobileServicesOpen((v) => !v)}
-                    className="inline-flex h-10 w-10 items-center justify-center text-ink-secondary"
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center text-ink-secondary cursor-pointer"
                   >
                     <ChevronDown
                       className={`h-4 w-4 transition-transform duration-200 ${
@@ -355,15 +373,16 @@ export function Header() {
                 </div>
 
                 {mobileServicesOpen && (
-                  <ul className="mb-3 ml-3 space-y-1 border-l border-hairline pl-3">
+                  <ul className="mb-3 ml-2 space-y-0.5 border-l border-hairline pl-3">
                     {SERVICE_DIVISIONS.map((service) => {
                       const active = currentPath === service.path;
                       return (
                         <li key={service.id}>
                           <Link
                             to={service.path}
+                            onClick={() => setMobileOpen(false)}
                             aria-current={active ? 'page' : undefined}
-                            className={`flex min-h-[40px] items-center py-1.5 text-sm ${
+                            className={`flex min-h-[44px] items-center py-2 text-sm ${
                               active
                                 ? 'font-semibold text-accent'
                                 : 'text-ink-secondary hover:text-charcoal'
@@ -381,6 +400,7 @@ export function Header() {
               <li>
                 <Link
                   to="/projects/"
+                  onClick={() => setMobileOpen(false)}
                   aria-current={currentPath === '/projects/' ? 'page' : undefined}
                   className={`flex min-h-[44px] items-center justify-between py-3 text-base font-medium ${
                     currentPath === '/projects/' ? 'text-accent font-semibold' : 'text-charcoal'
@@ -391,10 +411,10 @@ export function Header() {
               </li>
             </ul>
 
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <a
                 href={BUSINESS.phoneHref}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 border border-hairline-strong bg-canvas px-4 py-2.5 font-mono text-sm font-medium text-charcoal"
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[4px] border border-hairline-strong bg-canvas px-4 py-2.5 font-mono text-sm font-medium text-charcoal"
               >
                 <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
                 <span>Call {BUSINESS.phoneDisplay}</span>
@@ -402,7 +422,7 @@ export function Header() {
               <button
                 type="button"
                 onClick={handleQuoteClick}
-                className="inline-flex min-h-[44px] items-center justify-center bg-accent px-4 py-2.5 text-sm font-medium text-canvas hover:bg-accent-hover cursor-pointer"
+                className="inline-flex min-h-[46px] items-center justify-center rounded-[4px] bg-accent px-4 py-2.5 text-sm font-semibold text-canvas hover:bg-accent-hover cursor-pointer"
               >
                 Request a Quote
               </button>

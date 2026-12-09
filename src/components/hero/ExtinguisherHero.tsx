@@ -165,6 +165,11 @@ export function ExtinguisherHero() {
         }
         state.axisLocked = 'horizontal';
         setIsDragging(true);
+        try {
+          event.currentTarget.setPointerCapture(event.pointerId);
+        } catch {
+          // Ignore if pointer capture is unavailable
+        }
       }
 
       if (state.axisLocked === 'horizontal') {

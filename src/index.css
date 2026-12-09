@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500;1,600&display=swap');
 @import "tailwindcss";
 @import "@fontsource/space-grotesk/500.css";
 @import "@fontsource/space-grotesk/600.css";
@@ -9,18 +10,18 @@
 @import "@fontsource/ibm-plex-mono/500.css";
 
 @theme {
-  --color-canvas: #F7F5F0;
-  --color-surface: #FDFCF9;
-  --color-muted: #EFECE5;
-  --color-charcoal: #191B1E;
-  --color-ink: #191B1E;
+  --color-canvas: #F5F4EB;
+  --color-surface: #FAFAF3;
+  --color-muted: #E8EBDD;
+  --color-charcoal: #202F27;
+  --color-ink: #202F27;
   --color-ink-secondary: #464A52;
   --color-ink-muted: #656A73;
   --color-hairline: #DCD7CC;
   --color-hairline-strong: #C5BEB0;
-  --color-accent: #A61C1C;
-  --color-accent-hover: #881515;
-  --color-accent-tint: #F6EAEA;
+  --color-accent: #365A42;
+  --color-accent-hover: #274431;
+  --color-accent-tint: #E6EDDF;
 
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
@@ -33,11 +34,18 @@
 }
 
 html {
-  background-color: #F7F5F0;
-  color: #191B1E;
+  background-color: #F5F4EB;
+  color: #202F27;
   font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height) + 20px);
+  overflow-x: clip;
+}
+
+@media (hover: none), (max-width: 48rem) {
+  .perspective-card {
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -48,8 +56,8 @@ html {
 
 body {
   margin: 0;
-  background-color: #F7F5F0;
-  color: #191B1E;
+  background-color: #F5F4EB;
+  color: #202F27;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -63,7 +71,7 @@ body {
 
 /* Visible accessible keyboard focus ring */
 :focus-visible {
-  outline: 2px solid #A61C1C;
+  outline: 2px solid #365A42;
   outline-offset: 3px;
 }
 
@@ -73,8 +81,8 @@ body {
   left: -9999px;
   top: 0;
   z-index: 100;
-  background: #191B1E;
-  color: #F7F5F0;
+  background: #202F27;
+  color: #F5F4EB;
   padding: 0.75rem 1.25rem;
   font-size: 0.875rem;
   font-weight: 600;
@@ -114,6 +122,12 @@ body {
   transform: rotateY(0deg) rotateX(0deg);
 }
 
+@media (hover: none), (max-width: 48rem) {
+  .perspective-card {
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .perspective-card {
     transform: none;
@@ -142,6 +156,11 @@ body {
 .nav-dropdown {
   border-radius: 5px;
   box-shadow: 0 14px 36px rgb(32 25 20 / 13%);
+}
+
+.mobile-drawer-panel {
+  max-height: calc(100vh - var(--header-height));
+  max-height: calc(100dvh - var(--header-height));
 }
 
 .section-label {
@@ -237,6 +256,45 @@ body {
   gap: .65rem;
   margin-top: 1.85rem;
 }
+
+/* Cinematic, image-led home hero */
+.cinematic-hero {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 620px;
+  overflow: hidden;
+  background: #111;
+  color: white;
+}
+.cinematic-image, .cinematic-shade { position: absolute; inset: 0; }
+.cinematic-image { z-index: 0; background-position: center; background-size: cover; background-repeat: no-repeat; }
+.cinematic-image-base { animation: heroZoom 1.8s cubic-bezier(.16,1,.3,1) both; filter: saturate(.78); }
+.cinematic-image-reveal { z-index: 1; pointer-events: none; }
+.cinematic-shade { z-index: 2; background: linear-gradient(180deg, rgb(10 12 14 / 44%) 0%, rgb(10 12 14 / 12%) 38%, rgb(10 12 14 / 68%) 100%), linear-gradient(90deg, rgb(10 12 14 / 28%), transparent 70%); pointer-events: none; }
+.cinematic-location { position: absolute; z-index: 3; top: 2rem; left: clamp(1.25rem, 5vw, 4.5rem); display: flex; gap: .5rem; align-items: center; color: rgb(255 255 255 / 85%); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; animation: heroFadeUp 1s .65s both; }
+.cinematic-heading { position: absolute; z-index: 3; top: 17%; left: 0; right: 0; padding: 0 1rem; text-align: center; }
+.cinematic-heading h1 { margin: 0; color: white; font: 400 clamp(3rem, 8.4vw, 7.8rem)/.92 'Inter', sans-serif; letter-spacing: -.075em; }
+.cinematic-heading h1 span { display: block; animation: heroReveal 1.1s cubic-bezier(.16,1,.3,1) both; }
+.cinematic-heading h1 span:first-child { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; letter-spacing: -.05em; animation-delay: .25s; }
+.cinematic-heading h1 span:last-child { animation-delay: .42s; }
+.cinematic-heading em { font-style: normal; }
+.cinematic-note { position: absolute; z-index: 3; bottom: clamp(2.5rem, 8vh, 6rem); max-width: 270px; color: rgb(255 255 255 / 83%); font-size: .875rem; line-height: 1.7; animation: heroFadeUp 1s .75s both; }
+.cinematic-left { left: clamp(1.25rem, 5vw, 4.5rem); }
+.cinematic-right { right: clamp(1.25rem, 5vw, 4.5rem); }
+.cinematic-right p { margin: 0; }
+.cinematic-right .hero-actions { margin-top: 1.15rem; }
+.action-glass { border-color: rgb(255 255 255 / 45%); color: white; background: rgb(255 255 255 / 12%); backdrop-filter: blur(12px); }
+.action-glass:hover { border-color: white; background: rgb(255 255 255 / 22%); }
+.cinematic-hint { position: absolute; z-index: 3; bottom: 2rem; left: 50%; display: flex; align-items: center; gap: .55rem; transform: translateX(-50%); color: rgb(255 255 255 / 72%); font: 500 .62rem 'IBM Plex Mono', monospace; letter-spacing: .12em; }
+.cinematic-hint span { color: #e8702a; font-size: 1rem; }
+@keyframes heroReveal { from { opacity: 0; transform: translateY(28px); filter: blur(12px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+@keyframes heroFadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes heroZoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+@media (max-width: 639px) { .cinematic-hero { min-height: 640px; } .cinematic-heading { top: 24%; } .cinematic-heading h1 { font-size: clamp(2.8rem, 12vw, 4.2rem); } .cinematic-left { display: none; } .cinematic-note.cinematic-right { left: 1.25rem; right: 1.25rem; bottom: 4.5rem; max-width: none; } .cinematic-right .hero-actions { flex-direction: column; align-items: stretch; } .cinematic-hint { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cinematic-image-base, .cinematic-heading h1 span, .cinematic-location, .cinematic-note { animation: none; } }
 
 .equipment-viewer {
   min-width: 0;
@@ -368,24 +426,131 @@ body {
   }
 }
 
-@media (max-width: 52rem) {
-  .hero-grid { grid-template-columns: minmax(0, 1fr); }
-  .hero-copy h1 { font-size: clamp(2.6rem, 8vw, 4.75rem); }
-  .equipment-stage { height: clamp(19rem, 64vw, 26rem); }
+@media (max-width: 58rem) {
+  .home-hero { padding-block: clamp(1.5rem, 4.5vw, 3.25rem); }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: clamp(1.75rem, 5vw, 3rem); }
+  .hero-copy h1 {
+    font-size: clamp(2.25rem, 7.6vw, 4.25rem);
+    line-height: 1.04;
+    letter-spacing: -.048em;
+  }
+  .equipment-stage { height: clamp(17.5rem, 62vw, 25rem); }
 }
 
-@media (max-width: 42rem) {
-  .sector-band-inner { display: block; padding-block: .9rem; }
-  .sector-band ul { margin-top: .65rem; }
-  .sector-band li { flex-direction: column; align-items: flex-start; min-height: 0; gap: .35rem; padding-inline: .65rem; font-size: .825rem; }
+@media (max-width: 52rem) {
+  .sector-band-inner { display: block; padding-block: 1rem; }
+  .sector-band ul { margin-top: .75rem; border-top: 1px solid var(--color-hairline); }
+  .sector-band li { min-height: 3.5rem; padding-inline: .85rem; }
   .sector-band li:first-child { border-left: 0; padding-left: 0; }
 }
 
-@media (max-width: 24rem) {
+@media (max-width: 36rem) {
+  .hero-location { margin-bottom: .9rem; }
+  .hero-copy h1 {
+    font-size: clamp(2.05rem, 9.2vw, 3rem);
+    line-height: 1.06;
+    letter-spacing: -.04em;
+  }
+  .hero-description {
+    margin-top: 1.1rem;
+    font-size: .96875rem;
+    line-height: 1.6;
+  }
+  .hero-actions { margin-top: 1.35rem; }
+  .equipment-caption,
+  .equipment-toolbar {
+    flex-wrap: wrap;
+    padding-block: .5rem;
+    gap: .35rem .65rem;
+  }
+  .equipment-caption { font-size: .875rem; }
+  .equipment-stage { height: clamp(17rem, 68vw, 22rem); }
+  .sector-band ul {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: .65rem;
+    border-top: 0;
+  }
+  .sector-band li {
+    flex-direction: row;
+    align-items: center;
+    min-height: 2.85rem;
+    gap: .65rem;
+    padding: .55rem 0;
+    border-left: 0;
+    border-top: 1px solid var(--color-hairline);
+    font-size: .9375rem;
+  }
+}
+
+@media (max-width: 30rem) {
   .hero-break { display: none; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions .action { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .action, .surface-card { transition: none; }
   .surface-card .industrial-photo { transform: none; }
+}
+
+/* Overstory's photographic opening and ruled service index, adapted for Reliable. */
+.studio-intro {
+  margin: 0 clamp(.5rem, 1.5vw, 1.5rem);
+  min-height: min(780px, calc(100svh - var(--header-height)));
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: clamp(4rem, 9vw, 9rem) 1.25rem;
+  border-radius: 1.25rem;
+  color: #fffef4;
+  background: linear-gradient(0deg, #15251dc9, #19291f91),
+    url('./assets/media/services/fire-fighting-pump.jpg') center / cover;
+}
+.studio-intro-content { max-width: 54rem; }
+.studio-location, .studio-actions, .studio-actions a, .studio-actions button, .studio-section-head a {
+  display: flex; align-items: center; gap: .55rem;
+}
+.studio-location { justify-content: center; font: 500 .8rem var(--font-mono); }
+.studio-intro h1 { margin: 1.5rem 0; font: 600 clamp(3.3rem, 8vw, 8rem)/.94 var(--font-display); letter-spacing: -.07em; }
+.studio-intro em, .studio-about h2 { font-family: Georgia, serif; font-weight: 400; }
+.studio-intro-content > p:not(.studio-location) { max-width: 45ch; margin: auto; font-size: clamp(1rem, 2vw, 1.2rem); }
+.studio-actions { flex-wrap: wrap; gap: 1.25rem; margin-top: 1.5rem; }
+.studio-intro .studio-actions { justify-content: center; }
+.studio-intro .action-primary { background: #f4f6e4; color: #23372a; }
+.action, .header-quote { border-radius: 999px; }
+.studio-actions a, .studio-actions button { min-height: 44px; cursor: pointer; font-weight: 600; }
+.studio-section { width: min(100%, 1280px); padding: clamp(3rem, 6vw, 6rem) clamp(1rem, 4vw, 3rem); margin: auto; }
+.studio-about h2 { font-size: clamp(2.25rem, 5vw, 5rem); line-height: 1.04; letter-spacing: -.046em; max-width: 24ch; margin-block: 1.5rem 2.5rem; }
+.studio-facts { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.2rem; }
+.studio-facts > * { border-top: 1px solid #8e9d88; padding-top: .75rem; }
+.studio-facts strong { display: block; font: 500 clamp(2rem,4vw,4rem) var(--font-display); }
+.studio-section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.studio-section-head h2, #featured-projects-heading, #process-heading { font: 400 clamp(2rem,4.8vw,4rem)/1.08 Georgia,serif; letter-spacing: -.045em; }
+.studio-service { border-top: 1px solid #a8b1a1; }
+.studio-service:last-child { border-bottom: 1px solid #a8b1a1; }
+.studio-service summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; list-style: none; padding: 1.3rem .5rem; cursor: pointer; font: 500 clamp(1.25rem,3vw,2.5rem) var(--font-display); letter-spacing: -.045em; }
+.studio-service summary::-webkit-details-marker { display: none; }
+.studio-service[open] summary svg { transform: rotate(180deg); }
+.studio-service-body { display: grid; grid-template-columns: minmax(140px,24%) 1fr; align-items: center; gap: 2rem; padding: .5rem .5rem 2rem; max-width: 58rem; }
+.studio-service-body img { aspect-ratio: 3/2; object-fit: cover; width: 100%; border-radius: .65rem; }
+.studio-work-track { margin-top: 2rem; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(280px,38%); overflow-x: auto; scroll-snap-type: x proximity; gap: 1.25rem; padding-bottom: 1rem; }
+.studio-work-track article { scroll-snap-align: start; border-radius: .85rem; overflow: hidden; }
+.contact-introduction {
+  align-self: start;
+  padding: clamp(1.25rem, 3vw, 2.6rem);
+  border-radius: 1rem;
+  background: linear-gradient(155deg, #17291fe8, #192d23d9),
+    url('./assets/media/services/fire-fighting-pump.jpg') center / cover;
+}
+.contact-introduction > span, .contact-introduction > p { color: #e4eadd; }
+.contact-introduction #contact-heading {
+  color: #fffcf2;
+  font: 400 clamp(2.4rem, 4vw, 4rem)/1.04 Georgia, serif;
+  letter-spacing: -.045em;
+}
+.contact-introduction .bg-surface { border: 0; border-radius: .65rem; }
+@media(max-width: 640px) {
+  .studio-work-track { grid-auto-flow: row; grid-template-columns: 1fr; }
+  .studio-service-body { grid-template-columns: 1fr; gap: 1rem; }
+  .studio-facts { gap: .65rem; font-size: .85rem; }
 }

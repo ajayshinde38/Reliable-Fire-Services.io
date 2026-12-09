@@ -13,16 +13,16 @@ interface VisualAccentCardProps {
 export function VisualAccentCard({ kind, title, code }: VisualAccentCardProps) {
   return (
     <div className="perspective-stage">
-      <div className="perspective-card border border-hairline bg-surface p-5">
-        <div className="mb-4 flex items-center justify-between border-b border-hairline pb-2.5">
+      <div className="perspective-card border border-hairline bg-surface p-4 sm:p-5">
+        <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-2.5 sm:mb-4">
           <span className="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
             {code} · Technical Profile
           </span>
-          <span className="h-2 w-2 bg-accent" aria-hidden="true" />
+          <span className="h-2 w-2 shrink-0 bg-accent" aria-hidden="true" />
         </div>
 
-        <div className="flex items-center gap-5">
-          <div className="flex h-24 w-20 shrink-0 items-center justify-center border border-hairline bg-canvas p-2">
+        <div className="flex flex-col items-start gap-3.5 sm:flex-row sm:items-center sm:gap-5">
+          <div className="flex h-18 w-16 shrink-0 items-center justify-center border border-hairline bg-canvas p-2 sm:h-24 sm:w-20">
             {kind === 'extinguisher' && (
               <svg viewBox="0 0 64 80" className="h-full w-full" aria-hidden="true">
                 <path d="M18 28 C18 20, 24 18, 28 18 L36 18 C40 18, 46 20, 46 28 L46 68 L18 68 Z" fill="#A61C1C" />
@@ -70,7 +70,7 @@ export function VisualAccentCard({ kind, title, code }: VisualAccentCardProps) {
               </svg>
             )}
           </div>
-          <div>
+          <div className="min-w-0">
             <p className="font-display text-base font-semibold text-charcoal">{title}</p>
             <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
               Engineered to statutory inspection norms with documented testing and maintainable components.
